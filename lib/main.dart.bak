@@ -1,0 +1,78 @@
+// Backup of current main.dart
+// Created so we can restore the user's original file if needed.
+
+// (This is an automatic backup file.)
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/task_provider.dart';
+import 'screens/splash_screen.dart';
+import 'screens/login_signup_screen.dart';
+import 'screens/home_dashboard_screen.dart';
+import 'screens/list_explore_screen.dart';
+import 'screens/detail_screen.dart';
+import 'screens/create_action_screen.dart';
+import 'screens/search_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/settings_screen.dart';
+import 'screens/help_screen.dart';
+import 'services/notification_service.dart';
+
+void main() async {
+	WidgetsFlutterBinding.ensureInitialized();
+	await NotificationService().init();
+	runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+	const MyApp({Key? key}) : super(key: key);
+
+	@override
+	Widget build(BuildContext context) {
+		return ChangeNotifierProvider(
+			create: (context) => TaskProvider()..loadTasks(),
+			child: MaterialApp(
+				title: 'Smart To-Do List',
+				theme: ThemeData(
+					useMaterial3: true,
+					colorScheme: ColorScheme.fromSeed(
+						seedColor: Colors.blue,
+						brightness: Brightness.light,
+					),
+					scaffoldBackgroundColor: Colors.grey.shade50,
+					appBarTheme: const AppBarTheme(
+						backgroundColor: Colors.transparent,
+						elevation: 0,
+						foregroundColor: Colors.white,
+					),
+					cardTheme: CardThemeData(
+						elevation: 6,
+						shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+						shadowColor: Colors.black26,
+					),
+					floatingActionButtonTheme: FloatingActionButtonThemeData(
+						backgroundColor: Colors.orange.shade600,
+						foregroundColor: Colors.white,
+					),
+					buttonTheme: ButtonThemeData(
+						buttonColor: Colors.blue.shade600,
+						shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+					),
+				),
+				initialRoute: '/',
+				routes: {
+					'/': (context) => SplashScreen(),
+					'/login': (context) => LoginSignupScreen(),
+					'/home': (context) => HomeDashboardScreen(),
+					'/list': (context) => ListExploreScreen(),
+					'/detail': (context) => DetailScreen(),
+					'/create': (context) => CreateActionScreen(),
+					'/search': (context) => SearchScreen(),
+					'/profile': (context) => ProfileScreen(),
+					'/settings': (context) => SettingsScreen(),
+					'/help': (context) => HelpScreen(),
+				},
+			),
+		);
+	}
+}
